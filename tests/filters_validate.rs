@@ -20,7 +20,7 @@ fn test_literal_values() {
         Ok(Type::Number)
     );
     assert_eq!(
-        Expr::Value(Value::String("hello".to_string())).validate(&type_map, &functions_map),
+        Expr::Value(Value::String("hello".into())).validate(&type_map, &functions_map),
         Ok(Type::String)
     );
 }
@@ -33,11 +33,11 @@ fn test_identifiers() {
     let functions_map = FunctionsTypeMap::from(HashMap::new());
 
     assert_eq!(
-        Expr::Identifier("abc".to_string()).validate(&type_map, &functions_map),
+        Expr::Identifier("abc".into()).validate(&type_map, &functions_map),
         Ok(Type::Number)
     );
     assert_eq!(
-        Expr::Identifier("unknown".to_string()).validate(&type_map, &functions_map),
+        Expr::Identifier("unknown".into()).validate(&type_map, &functions_map),
         Err(ValidationError::UndefinedIdentifier {
             name: "unknown".to_string()
         })
@@ -52,7 +52,7 @@ fn test_comparisons() {
     let functions_map = FunctionsTypeMap::from(HashMap::new());
 
     let expr = Expr::Compare(
-        Box::new(Expr::Identifier("abc".to_string())),
+        Box::new(Expr::Identifier("abc".into())),
         CompareOperator::Equal,
         Box::new(Expr::Value(Value::Number(
             BigDecimal::from_str("42").unwrap(),
@@ -61,9 +61,9 @@ fn test_comparisons() {
     assert_eq!(expr.validate(&type_map, &functions_map), Ok(Type::Boolean));
 
     let expr = Expr::Compare(
-        Box::new(Expr::Identifier("abc".to_string())),
+        Box::new(Expr::Identifier("abc".into())),
         CompareOperator::Equal,
-        Box::new(Expr::Value(Value::String("42".to_string()))),
+        Box::new(Expr::Value(Value::String("42".into()))),
     );
     assert_eq!(
         expr.validate(&type_map, &functions_map),
@@ -82,18 +82,18 @@ fn test_logical_operations() {
     let functions_map = FunctionsTypeMap::from(HashMap::new());
 
     let expr = Expr::And(
-        Box::new(Expr::Identifier("flag".to_string())),
+        Box::new(Expr::Identifier("flag".into())),
         Box::new(Expr::Value(Value::Bool(true))),
     );
     assert_eq!(expr.validate(&type_map, &functions_map), Ok(Type::Boolean));
 
     let expr = Expr::Or(
-        Box::new(Expr::Identifier("flag".to_string())),
+        Box::new(Expr::Identifier("flag".into())),
         Box::new(Expr::Value(Value::Bool(false))),
     );
     assert_eq!(expr.validate(&type_map, &functions_map), Ok(Type::Boolean));
 
-    let expr = Expr::Not(Box::new(Expr::Identifier("flag".to_string())));
+    let expr = Expr::Not(Box::new(Expr::Identifier("flag".into())));
     assert_eq!(expr.validate(&type_map, &functions_map), Ok(Type::Boolean));
 }
 
@@ -105,7 +105,7 @@ fn test_in_operator() {
     let functions_map = FunctionsTypeMap::from(HashMap::new());
 
     let expr = Expr::In(
-        Box::new(Expr::Identifier("id".to_string())),
+        Box::new(Expr::Identifier("id".into())),
         vec![
             Expr::Value(Value::Number(BigDecimal::from_str("1").unwrap())),
             Expr::Value(Value::Number(BigDecimal::from_str("2").unwrap())),
@@ -114,10 +114,10 @@ fn test_in_operator() {
     assert_eq!(expr.validate(&type_map, &functions_map), Ok(Type::Boolean));
 
     let expr = Expr::In(
-        Box::new(Expr::Identifier("id".to_string())),
+        Box::new(Expr::Identifier("id".into())),
         vec![
             Expr::Value(Value::Number(BigDecimal::from_str("1").unwrap())),
-            Expr::Value(Value::String("2".to_string())),
+            Expr::Value(Value::String("2".into())),
         ],
     );
     assert_eq!(
@@ -148,19 +148,19 @@ fn test_function_call() {
     let functions_map = FunctionsTypeMap::from(func_map);
 
     let expr = Expr::Function(
-        "test_func".to_string(),
+        "test_func".into(),
         vec![
-            Expr::Identifier("arg1".to_string()),
+            Expr::Identifier("arg1".into()),
             Expr::Value(Value::Number(BigDecimal::from_str("42").unwrap())),
         ],
     );
     assert_eq!(expr.validate(&type_map, &functions_map), Ok(Type::Boolean));
 
     let expr = Expr::Function(
-        "test_func".to_string(),
+        "test_func".into(),
         vec![
-            Expr::Identifier("arg1".to_string()),
-            Expr::Value(Value::String("42".to_string())),
+            Expr::Identifier("arg1".into()),
+            Expr::Value(Value::String("42".into())),
         ],
     );
     assert_eq!(
@@ -174,11 +174,11 @@ fn test_function_call() {
     );
 
     let expr = Expr::Function(
-        "variadic_func".to_string(),
+        "variadic_func".into(),
         vec![
-            Expr::Identifier("arg2".to_string()),
-            Expr::Value(Value::String("foo".to_string())),
-            Expr::Value(Value::String("bar".to_string())),
+            Expr::Identifier("arg2".into()),
+            Expr::Value(Value::String("foo".into())),
+            Expr::Value(Value::String("bar".into())),
         ],
     );
     assert_eq!(expr.validate(&type_map, &functions_map), Ok(Type::Boolean));

@@ -1,7 +1,7 @@
 use super::{Expr, FunctionsTypeMap, IdentifiersTypeMap, Type, ValidationError, Value};
 use std::iter::repeat;
 
-impl Expr {
+impl<'a> Expr<'a> {
     /// Validates if the types within the expression are correct and
     /// if the expression overall is a boolean type.
     ///
@@ -18,7 +18,7 @@ impl Expr {
     ///
     /// let functions = FunctionsTypeMap::from(HashMap::new());
     ///
-    /// let expr = Expr::Identifier("value".to_string());
+    /// let expr = Expr::Identifier("value".into());
     ///
     /// assert_eq!(expr.are_types_valid(&identifiers, &functions), Ok(true));
     /// ```
@@ -52,7 +52,7 @@ impl Expr {
     /// );
     /// let functions = FunctionsTypeMap::from(func_map);
     ///
-    /// let expr = Expr::Function("sum".to_string(), vec![Expr::Identifier("value".to_string())]);
+    /// let expr = Expr::Function("sum".into(), vec![Expr::Identifier("value".into())]);
     ///
     /// assert_eq!(expr.validate(&identifiers, &functions), Ok(Type::Number));
     /// ```
@@ -118,11 +118,12 @@ impl Expr {
             }
 
             Expr::Function(function, args) => {
-                let (types, variadic, ret) = functions.0.get(function).ok_or_else(|| {
-                    ValidationError::UndefinedFunction {
-                        name: function.to_owned(),
-                    }
-                })?;
+                let (types, variadic, ret) =
+                    functions.0.get(function.as_ref()).ok_or_else(|| {
+                        ValidationError::UndefinedFunction {
+                            name: function.to_string(),
+                        }
+                    })?;
 
                 println!(":: {types:?}, {variadic:?}, {args:?}");
 
@@ -130,7 +131,7 @@ impl Expr {
                     || (variadic.is_some() && types.len() > args.len())
                 {
                     return Err(ValidationError::IncorrectFunctionArgumentsCount {
-                        name: function.to_owned(),
+                        name: function.to_string(),
                         is_variadic: variadic.is_some(),
                         expected: types.len(),
                         given: args.len(),
@@ -157,7 +158,7 @@ impl Expr {
 
                     if arg_type != expected_type {
                         return Err(ValidationError::IncorrectFunctionArgumentType {
-                            name: function.to_owned(),
+                            name: function.to_string(),
                             position: index + 1,
                             expected: expected_type,
                             given: arg_type,
@@ -169,11 +170,13 @@ impl Expr {
             }
 
             Expr::Identifier(identifier) => {
-                identifiers.0.get(identifier).copied().ok_or_else(|| {
-                    ValidationError::UndefinedIdentifier {
-                        name: identifier.to_owned(),
-                    }
-                })
+                identifiers
+                    .0
+                    .get(identifier.as_ref())
+                    .copied()
+                    .ok_or_else(|| ValidationError::UndefinedIdentifier {
+                        name: identifier.to_string(),
+                    })
             }
 
             Expr::Value(value) => Ok(match value {

@@ -6,6 +6,7 @@ use bigdecimal::BigDecimal;
 use chrono::{DateTime, NaiveDate, NaiveTime, Utc};
 #[cfg(feature = "serde")]
 use serde::{Serialize, Deserialize};
+use std::borrow::Cow;
 use std::collections::HashMap;
 use thiserror::Error;
 use uuid::Uuid;
@@ -105,31 +106,37 @@ pub enum ValidationError {
 /// Represents the different types of expressions in the AST.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-pub enum Expr {
+pub enum Expr<'a> {
     /// Logical OR between two expressions.
-    Or(Box<Expr>, Box<Expr>),
+    Or(Box<Expr<'a>>, Box<Expr<'a>>),
 
     /// Logical AND between two expressions.
-    And(Box<Expr>, Box<Expr>),
+    And(Box<Expr<'a>>, Box<Expr<'a>>),
 
     /// Logical NOT to invert an expression.
-    Not(Box<Expr>),
+    Not(Box<Expr<'a>>),
 
     /// Comparison between two expressions.
-    Compare(Box<Expr>, CompareOperator, Box<Expr>),
+    Compare(Box<Expr<'a>>, CompareOperator, Box<Expr<'a>>),
 
     /// In operator to check if a value is within a list of values.
-    In(Box<Expr>, Vec<Expr>),
+    In(Box<Expr<'a>>, Vec<Expr<'a>>),
 
     /// Function call with a name and a list of arguments.
-    Function(String, Vec<Expr>),
+    Function(Cow<'a, str>, Vec<Expr<'a>>),
 
     /// An identifier.
-    Identifier(String),
+    Identifier(Cow<'a, str>),
 
     /// A constant value.
-    Value(Value),
+    Value(Value<'a>),
 }
+
+/// Type alias for an `Expr` with `'static` lifetime (fully owned data).
+pub type OwnedExpr = Expr<'static>;
+
+/// Type alias for a `Value` with `'static` lifetime (fully owned data).
+pub type OwnedValue = Value<'static>;
 
 /// Represents the various comparison operators.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -171,7 +178,7 @@ impl std::fmt::Display for CompareOperator {
 /// Represents the various value types.
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-pub enum Value {
+pub enum Value<'a> {
     /// Null value.
     Null,
 
@@ -194,7 +201,7 @@ pub enum Value {
     Time(NaiveTime),
 
     /// String value.
-    String(String),
+    String(Cow<'a, str>),
 }
 
 #[derive(Copy, Clone, Debug, Eq)]

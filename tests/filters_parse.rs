@@ -12,13 +12,13 @@ fn or_grouping() {
         result,
         Expr::Or(
             Expr::Compare(
-                Expr::Identifier("name".to_owned()).into(),
+                Expr::Identifier("name".into()).into(),
                 Equal,
-                Expr::Value(Value::String("John".to_owned())).into()
+                Expr::Value(Value::String("John".into())).into()
             )
             .into(),
             Expr::Compare(
-                Expr::Identifier("isActive".to_owned()).into(),
+                Expr::Identifier("isActive".into()).into(),
                 Equal,
                 Expr::Value(Value::Bool(true)).into()
             )
@@ -36,13 +36,13 @@ fn and_grouping() {
         result,
         Expr::And(
             Expr::Compare(
-                Expr::Identifier("name".to_owned()).into(),
+                Expr::Identifier("name".into()).into(),
                 Equal,
-                Expr::Value(Value::String("John".to_owned())).into()
+                Expr::Value(Value::String("John".into())).into()
             )
             .into(),
             Expr::Compare(
-                Expr::Identifier("isActive".to_owned()).into(),
+                Expr::Identifier("isActive".into()).into(),
                 Equal,
                 Expr::Value(Value::Bool(true)).into()
             )
@@ -60,9 +60,9 @@ fn not_grouping() {
         result,
         Expr::Not(
             Expr::Compare(
-                Expr::Identifier("name".to_owned()).into(),
+                Expr::Identifier("name".into()).into(),
                 Equal,
-                Expr::Value(Value::String("John".to_owned())).into()
+                Expr::Value(Value::String("John".into())).into()
             )
             .into()
         )
@@ -79,13 +79,13 @@ fn complex_and_or_grouping() {
         Expr::Or(
             Expr::And(
                 Expr::Compare(
-                    Expr::Identifier("name".to_owned()).into(),
+                    Expr::Identifier("name".into()).into(),
                     Equal,
-                    Expr::Value(Value::String("John".to_owned())).into()
+                    Expr::Value(Value::String("John".into())).into()
                 )
                 .into(),
                 Expr::Compare(
-                    Expr::Identifier("isActive".to_owned()).into(),
+                    Expr::Identifier("isActive".into()).into(),
                     Equal,
                     Expr::Value(Value::Bool(true)).into()
                 )
@@ -93,7 +93,7 @@ fn complex_and_or_grouping() {
             )
             .into(),
             Expr::Compare(
-                Expr::Identifier("age".to_owned()).into(),
+                Expr::Identifier("age".into()).into(),
                 GreaterThan,
                 Expr::Value(Value::Number(BigDecimal::from_str("30").unwrap())).into()
             )
@@ -112,13 +112,13 @@ fn nested_grouping() {
         Expr::Or(
             Expr::And(
                 Expr::Compare(
-                    Expr::Identifier("name".to_owned()).into(),
+                    Expr::Identifier("name".into()).into(),
                     Equal,
-                    Expr::Value(Value::String("John".to_owned())).into()
+                    Expr::Value(Value::String("John".into())).into()
                 )
                 .into(),
                 Expr::Compare(
-                    Expr::Identifier("isActive".to_owned()).into(),
+                    Expr::Identifier("isActive".into()).into(),
                     Equal,
                     Expr::Value(Value::Bool(true)).into()
                 )
@@ -127,13 +127,13 @@ fn nested_grouping() {
             .into(),
             Expr::And(
                 Expr::Compare(
-                    Expr::Identifier("age".to_owned()).into(),
+                    Expr::Identifier("age".into()).into(),
                     GreaterThan,
                     Expr::Value(Value::Number(BigDecimal::from_str("30").unwrap())).into()
                 )
                 .into(),
                 Expr::Compare(
-                    Expr::Identifier("age".to_owned()).into(),
+                    Expr::Identifier("age".into()).into(),
                     LessThan,
                     Expr::Value(Value::Number(BigDecimal::from_str("50").unwrap())).into()
                 )
@@ -152,10 +152,10 @@ fn function_call_endswith() {
     assert_eq!(
         result,
         Expr::Function(
-            "endswith".to_owned(),
+            "endswith".into(),
             vec![
-                Expr::Identifier("name".to_owned()),
-                Expr::Value(Value::String("Smith".to_owned()))
+                Expr::Identifier("name".into()),
+                Expr::Value(Value::String("Smith".into()))
             ]
         )
     );
@@ -170,21 +170,21 @@ fn function_call_complex() {
         result,
         Expr::Compare(
             Expr::Function(
-                "concat".to_owned(),
+                "concat".into(),
                 vec![
                     Expr::Function(
-                        "concat".to_owned(),
+                        "concat".into(),
                         vec![
-                            Expr::Identifier("city".to_owned()),
-                            Expr::Value(Value::String(", ".to_owned()))
+                            Expr::Identifier("city".into()),
+                            Expr::Value(Value::String(", ".into()))
                         ]
                     ),
-                    Expr::Identifier("country".to_owned())
+                    Expr::Identifier("country".into())
                 ]
             )
             .into(),
             Equal,
-            Expr::Value(Value::String("Berlin, Germany".to_owned())).into()
+            Expr::Value(Value::String("Berlin, Germany".into())).into()
         )
     );
 }
@@ -197,11 +197,11 @@ fn in_operator() {
     assert_eq!(
         result,
         Expr::In(
-            Expr::Identifier("name".to_owned()).into(),
+            Expr::Identifier("name".into()).into(),
             vec![
-                Expr::Value(Value::String("John".to_owned())),
-                Expr::Value(Value::String("Jane".to_owned())),
-                Expr::Value(Value::String("Doe".to_owned()))
+                Expr::Value(Value::String("John".into())),
+                Expr::Value(Value::String("Jane".into())),
+                Expr::Value(Value::String("Doe".into()))
             ]
         )
     );
@@ -217,7 +217,7 @@ fn nested_not() {
         Expr::Not(
             Expr::Not(
                 Expr::Compare(
-                    Expr::Identifier("isActive".to_owned()).into(),
+                    Expr::Identifier("isActive".into()).into(),
                     Equal,
                     Expr::Value(Value::Bool(false)).into()
                 )
@@ -239,13 +239,13 @@ fn complex_nested() {
             Expr::Or(
                 Expr::And(
                     Expr::Compare(
-                        Expr::Identifier("name".to_owned()).into(),
+                        Expr::Identifier("name".into()).into(),
                         Equal,
-                        Expr::Value(Value::String("John".to_owned())).into()
+                        Expr::Value(Value::String("John".into())).into()
                     )
                     .into(),
                     Expr::Compare(
-                        Expr::Identifier("isActive".to_owned()).into(),
+                        Expr::Identifier("isActive".into()).into(),
                         Equal,
                         Expr::Value(Value::Bool(true)).into()
                     )
@@ -254,13 +254,13 @@ fn complex_nested() {
                 .into(),
                 Expr::And(
                     Expr::Compare(
-                        Expr::Identifier("age".to_owned()).into(),
+                        Expr::Identifier("age".into()).into(),
                         GreaterThan,
                         Expr::Value(Value::Number(BigDecimal::from_str("30").unwrap())).into()
                     )
                     .into(),
                     Expr::Compare(
-                        Expr::Identifier("age".to_owned()).into(),
+                        Expr::Identifier("age".into()).into(),
                         LessThan,
                         Expr::Value(Value::Number(BigDecimal::from_str("50").unwrap())).into()
                     )
@@ -271,15 +271,15 @@ fn complex_nested() {
             .into(),
             Expr::Or(
                 Expr::Compare(
-                    Expr::Identifier("city".to_owned()).into(),
+                    Expr::Identifier("city".into()).into(),
                     Equal,
-                    Expr::Value(Value::String("Berlin".to_owned())).into()
+                    Expr::Value(Value::String("Berlin".into())).into()
                 )
                 .into(),
                 Expr::Compare(
-                    Expr::Identifier("city".to_owned()).into(),
+                    Expr::Identifier("city".into()).into(),
                     Equal,
-                    Expr::Value(Value::String("Paris".to_owned())).into()
+                    Expr::Value(Value::String("Paris".into())).into()
                 )
                 .into()
             )
@@ -297,16 +297,16 @@ fn function_and_comparison() {
         result,
         Expr::Compare(
             Expr::Function(
-                "substring".to_owned(),
+                "substring".into(),
                 vec![
-                    Expr::Identifier("name".to_owned()),
+                    Expr::Identifier("name".into()),
                     Expr::Value(Value::Number(BigDecimal::from_str("1").unwrap())),
                     Expr::Value(Value::Number(BigDecimal::from_str("3").unwrap()))
                 ]
             )
             .into(),
             Equal,
-            Expr::Value(Value::String("Joh".to_owned())).into()
+            Expr::Value(Value::String("Joh".into())).into()
         )
     );
 }
@@ -320,22 +320,22 @@ fn nested_function_calls() {
         result,
         Expr::Compare(
             Expr::Function(
-                "concat".to_owned(),
+                "concat".into(),
                 vec![
                     Expr::Function(
-                        "substring".to_owned(),
+                        "substring".into(),
                         vec![
-                            Expr::Identifier("name".to_owned()),
+                            Expr::Identifier("name".into()),
                             Expr::Value(Value::Number(BigDecimal::from_str("1").unwrap())),
                             Expr::Value(Value::Number(BigDecimal::from_str("3").unwrap()))
                         ]
                     ),
-                    Expr::Value(Value::String(" Doe".to_owned()))
+                    Expr::Value(Value::String(" Doe".into()))
                 ]
             )
             .into(),
             Equal,
-            Expr::Value(Value::String("Joh Doe".to_owned())).into()
+            Expr::Value(Value::String("Joh Doe".into())).into()
         )
     );
 }
@@ -349,10 +349,10 @@ fn not_and_function() {
         result,
         Expr::Not(
             Expr::Function(
-                "endswith".to_owned(),
+                "endswith".into(),
                 vec![
-                    Expr::Identifier("name".to_owned()),
-                    Expr::Value(Value::String("Smith".to_owned()))
+                    Expr::Identifier("name".into()),
+                    Expr::Value(Value::String("Smith".into()))
                 ]
             )
             .into()
@@ -369,23 +369,23 @@ fn mixed_operators() {
         result,
         Expr::And(
             Expr::Compare(
-                Expr::Identifier("price".to_owned()).into(),
+                Expr::Identifier("price".into()).into(),
                 GreaterThan,
                 Expr::Value(Value::Number(BigDecimal::from_str("50.0").unwrap())).into()
             )
             .into(),
             Expr::Or(
                 Expr::Compare(
-                    Expr::Identifier("name".to_owned()).into(),
+                    Expr::Identifier("name".into()).into(),
                     Equal,
-                    Expr::Value(Value::String("John".to_owned())).into()
+                    Expr::Value(Value::String("John".into())).into()
                 )
                 .into(),
                 Expr::Function(
-                    "endswith".to_owned(),
+                    "endswith".into(),
                     vec![
-                        Expr::Identifier("name".to_owned()),
-                        Expr::Value(Value::String("Doe".to_owned()))
+                        Expr::Identifier("name".into()),
+                        Expr::Value(Value::String("Doe".into()))
                     ]
                 )
                 .into()
@@ -404,11 +404,11 @@ fn not_in_operator() {
         result,
         Expr::Not(
             Expr::In(
-                Expr::Identifier("name".to_owned()).into(),
+                Expr::Identifier("name".into()).into(),
                 vec![
-                    Expr::Value(Value::String("John".to_owned())),
-                    Expr::Value(Value::String("Jane".to_owned())),
-                    Expr::Value(Value::String("Doe".to_owned()))
+                    Expr::Value(Value::String("John".into())),
+                    Expr::Value(Value::String("Jane".into())),
+                    Expr::Value(Value::String("Doe".into()))
                 ]
             )
             .into()
@@ -427,13 +427,13 @@ fn nested_comparisons() {
         Expr::Or(
             Expr::And(
                 Expr::Compare(
-                    Expr::Identifier("price".to_owned()).into(),
+                    Expr::Identifier("price".into()).into(),
                     GreaterThan,
                     Expr::Value(Value::Number(BigDecimal::from_str("50.0").unwrap())).into()
                 )
                 .into(),
                 Expr::Compare(
-                    Expr::Identifier("price".to_owned()).into(),
+                    Expr::Identifier("price".into()).into(),
                     LessThan,
                     Expr::Value(Value::Number(BigDecimal::from_str("100.0").unwrap())).into()
                 )
@@ -442,13 +442,13 @@ fn nested_comparisons() {
             .into(),
             Expr::And(
                 Expr::Compare(
-                    Expr::Identifier("discount".to_owned()).into(),
+                    Expr::Identifier("discount".into()).into(),
                     Equal,
                     Expr::Value(Value::Number(BigDecimal::from_str("10.0").unwrap())).into()
                 )
                 .into(),
                 Expr::Compare(
-                    Expr::Identifier("isAvailable".to_owned()).into(),
+                    Expr::Identifier("isAvailable".into()).into(),
                     Equal,
                     Expr::Value(Value::Bool(true)).into()
                 )
@@ -468,17 +468,17 @@ fn multiple_functions() {
         result,
         Expr::And(
             Expr::Function(
-                "startswith".to_owned(),
+                "startswith".into(),
                 vec![
-                    Expr::Identifier("name".to_owned()),
-                    Expr::Value(Value::String("J".to_owned()))
+                    Expr::Identifier("name".into()),
+                    Expr::Value(Value::String("J".into()))
                 ]
             )
             .into(),
             Expr::Compare(
                 Expr::Function(
-                    "length".to_owned(),
-                    vec![Expr::Identifier("name".to_owned())]
+                    "length".into(),
+                    vec![Expr::Identifier("name".into())]
                 )
                 .into(),
                 GreaterThan,
@@ -498,17 +498,17 @@ fn boolean_function() {
         result,
         Expr::And(
             Expr::Compare(
-                Expr::Identifier("isActive".to_owned()).into(),
+                Expr::Identifier("isActive".into()).into(),
                 Equal,
                 Expr::Value(Value::Bool(true)).into()
             )
             .into(),
             Expr::Not(
                 Expr::Function(
-                    "contains".to_owned(),
+                    "contains".into(),
                     vec![
-                        Expr::Identifier("name".to_owned()),
-                        Expr::Value(Value::String("Admin".to_owned()))
+                        Expr::Identifier("name".into()),
+                        Expr::Value(Value::String("Admin".into()))
                     ]
                 )
                 .into()
@@ -530,13 +530,13 @@ fn nested_and_or_not() {
             Expr::And(
                 Expr::Or(
                     Expr::Compare(
-                        Expr::Identifier("price".to_owned()).into(),
+                        Expr::Identifier("price".into()).into(),
                         GreaterThan,
                         Expr::Value(Value::Number(BigDecimal::from_str("50.0").unwrap())).into()
                     )
                     .into(),
                     Expr::Compare(
-                        Expr::Identifier("price".to_owned()).into(),
+                        Expr::Identifier("price".into()).into(),
                         LessThan,
                         Expr::Value(Value::Number(BigDecimal::from_str("30.0").unwrap())).into()
                     )
@@ -546,13 +546,13 @@ fn nested_and_or_not() {
                 Expr::Not(
                     Expr::Or(
                         Expr::Compare(
-                            Expr::Identifier("discount".to_owned()).into(),
+                            Expr::Identifier("discount".into()).into(),
                             Equal,
                             Expr::Value(Value::Number(BigDecimal::from_str("5.0").unwrap())).into()
                         )
                         .into(),
                         Expr::Compare(
-                            Expr::Identifier("discount".to_owned()).into(),
+                            Expr::Identifier("discount".into()).into(),
                             Equal,
                             Expr::Value(Value::Number(BigDecimal::from_str("10.0").unwrap()))
                                 .into()
@@ -578,28 +578,28 @@ fn multiple_nested_functions() {
         Expr::And(
             Expr::Compare(
                 Expr::Function(
-                    "concat".to_owned(),
+                    "concat".into(),
                     vec![
                         Expr::Function(
-                            "concat".to_owned(),
+                            "concat".into(),
                             vec![
-                                Expr::Identifier("city".to_owned()),
-                                Expr::Value(Value::String(", ".to_owned()))
+                                Expr::Identifier("city".into()),
+                                Expr::Value(Value::String(", ".into()))
                             ]
                         ),
-                        Expr::Identifier("country".to_owned())
+                        Expr::Identifier("country".into())
                     ]
                 )
                 .into(),
                 Equal,
-                Expr::Value(Value::String("Berlin, Germany".to_owned())).into()
+                Expr::Value(Value::String("Berlin, Germany".into())).into()
             )
             .into(),
             Expr::Function(
-                "contains".to_owned(),
+                "contains".into(),
                 vec![
-                    Expr::Identifier("description".to_owned()),
-                    Expr::Value(Value::String("sample".to_owned()))
+                    Expr::Identifier("description".into()),
+                    Expr::Value(Value::String("sample".into()))
                 ]
             )
             .into()

@@ -11,7 +11,7 @@ fn null_value() {
     assert_eq!(
         result,
         Expr::Compare(
-            Expr::Identifier("CompanyName".to_owned()).into(),
+            Expr::Identifier("CompanyName".into()).into(),
             NotEqual,
             Expr::Value(Value::Null).into()
         )
@@ -27,14 +27,14 @@ fn boolean_value() {
         result,
         Expr::And(
             Expr::Compare(
-                Expr::Identifier("isActive".to_owned()).into(),
+                Expr::Identifier("isActive".into()).into(),
                 Equal,
                 Expr::Value(Value::Bool(false)).into()
             )
             .into(),
             Expr::Not(
                 Expr::Compare(
-                    Expr::Identifier("isBlocked".to_owned()).into(),
+                    Expr::Identifier("isBlocked".into()).into(),
                     Equal,
                     Expr::Value(Value::Bool(true)).into()
                 )
@@ -58,7 +58,7 @@ fn uuid_value() {
         result,
         Expr::And(
             Expr::Compare(
-                Expr::Identifier("AuthorId".to_owned()).into(),
+                Expr::Identifier("AuthorId".into()).into(),
                 Equal,
                 Expr::Value(Value::Uuid(uuid::uuid!(
                     "d1fdd9d1-8c73-4eb9-a341-3505d4efad78"
@@ -67,7 +67,7 @@ fn uuid_value() {
             )
             .into(),
             Expr::Compare(
-                Expr::Identifier("PackageId".to_owned()).into(),
+                Expr::Identifier("PackageId".into()).into(),
                 NotEqual,
                 Expr::Value(Value::Uuid(uuid::uuid!(
                     "c0bd12f1-9cad-4081-977a-04b5af7eda0e"
@@ -88,13 +88,13 @@ fn number_value() {
         result,
         Expr::And(
             Expr::Compare(
-                Expr::Identifier("price".to_owned()).into(),
+                Expr::Identifier("price".into()).into(),
                 LessThan,
                 Expr::Value(Value::Number(BigDecimal::from_str("99.99").unwrap())).into()
             )
             .into(),
             Expr::In(
-                Expr::Identifier("code".to_owned()).into(),
+                Expr::Identifier("code".into()).into(),
                 vec![
                     Expr::Value(Value::Number(11.into())),
                     Expr::Value(Value::Number(27.into())),
@@ -114,7 +114,7 @@ fn date_value() {
     assert_eq!(
         result,
         Expr::Compare(
-            Expr::Identifier("birthdate".to_owned()).into(),
+            Expr::Identifier("birthdate".into()).into(),
             Equal,
             Expr::Value(Value::Date("2024-06-24".parse().unwrap())).into()
         )
@@ -131,13 +131,13 @@ fn time_value() {
         Expr::And(
             Expr::Or(
                 Expr::Compare(
-                    Expr::Identifier("startTime".to_owned()).into(),
+                    Expr::Identifier("startTime".into()).into(),
                     CompareOperator::LessThan,
                     Expr::Value(Value::Time("14:30:00".parse().unwrap())).into()
                 )
                 .into(),
                 Expr::Compare(
-                    Expr::Identifier("pauseTime".to_owned()).into(),
+                    Expr::Identifier("pauseTime".into()).into(),
                     CompareOperator::GreaterOrEqual,
                     Expr::Value(Value::Time("13:00:00".parse().unwrap())).into()
                 )
@@ -145,7 +145,7 @@ fn time_value() {
             )
             .into(),
             Expr::Compare(
-                Expr::Identifier("endTime".to_owned()).into(),
+                Expr::Identifier("endTime".into()).into(),
                 CompareOperator::LessOrEqual,
                 Expr::Value(Value::Time("08:00:00.001002003".parse().unwrap())).into()
             )
@@ -168,20 +168,20 @@ fn datetime_value() {
         result,
         Expr::Or(
             Expr::Compare(
-                Expr::Identifier("AT".to_owned()).into(),
+                Expr::Identifier("AT".into()).into(),
                 CompareOperator::Equal,
                 Expr::Value(Value::DateTime("2024-06-24T12:34:56Z".parse().unwrap())).into()
             )
             .into(),
             Expr::Or(
                 Expr::Compare(
-                    Expr::Identifier("AT".to_owned()).into(),
+                    Expr::Identifier("AT".into()).into(),
                     CompareOperator::GreaterThan,
                     Expr::Value(Value::DateTime("2024-06-24T10:34:56Z".parse().unwrap())).into()
                 )
                 .into(),
                 Expr::Compare(
-                    Expr::Identifier("AT".to_owned()).into(),
+                    Expr::Identifier("AT".into()).into(),
                     CompareOperator::LessThan,
                     Expr::Value(Value::DateTime("2024-06-24T17:34:56Z".parse().unwrap())).into()
                 )
@@ -200,10 +200,10 @@ fn string_value() {
     assert_eq!(
         result,
         Expr::In(
-            Expr::Identifier("Name".to_owned()).into(),
+            Expr::Identifier("Name".into()).into(),
             vec![
-                Expr::Value(Value::String("Ada".to_owned())),
-                Expr::Value(Value::String("Joey".to_owned())),
+                Expr::Value(Value::String("Ada".into())),
+                Expr::Value(Value::String("Joey".into())),
             ],
         )
     );
@@ -217,9 +217,9 @@ fn escaped_string_comparison() {
     assert_eq!(
         result,
         Expr::Compare(
-            Expr::Identifier("name".to_owned()).into(),
+            Expr::Identifier("name".into()).into(),
             Equal,
-            Expr::Value(Value::String(String::from("Ω S'mores"))).into()
+            Expr::Value(Value::String("Ω S'mores".into())).into()
         )
     );
 }

@@ -6,12 +6,12 @@ use odata_params::filters::{to_query_string, CompareOperator, Expr, Value};
 fn or_grouping() {
     let expr = Expr::Or(
         Box::new(Expr::Compare(
-            Box::new(Expr::Identifier("name".to_owned())),
+            Box::new(Expr::Identifier("name".into())),
             CompareOperator::Equal,
-            Box::new(Expr::Value(Value::String("John".to_owned()))),
+            Box::new(Expr::Value(Value::String("John".into()))),
         )),
         Box::new(Expr::Compare(
-            Box::new(Expr::Identifier("age".to_owned())),
+            Box::new(Expr::Identifier("age".into())),
             CompareOperator::LessThan,
             Box::new(Expr::Value(Value::Number(BigDecimal::from(25)))),
         )),
@@ -25,12 +25,12 @@ fn or_grouping() {
 fn and_grouping() {
     let expr = Expr::And(
         Box::new(Expr::Compare(
-            Box::new(Expr::Identifier("age".to_owned())),
+            Box::new(Expr::Identifier("age".into())),
             CompareOperator::GreaterThan,
             Box::new(Expr::Value(Value::Number(BigDecimal::from(30)))),
         )),
         Box::new(Expr::Compare(
-            Box::new(Expr::Identifier("isActive".to_owned())),
+            Box::new(Expr::Identifier("isActive".into())),
             CompareOperator::Equal,
             Box::new(Expr::Value(Value::Bool(true))),
         )),
@@ -43,9 +43,9 @@ fn and_grouping() {
 #[test]
 fn not_grouping() {
     let expr = Expr::Not(Box::new(Expr::Compare(
-        Box::new(Expr::Identifier("name".to_owned())),
+        Box::new(Expr::Identifier("name".into())),
         CompareOperator::Equal,
-        Box::new(Expr::Value(Value::String("John".to_owned()))),
+        Box::new(Expr::Value(Value::String("John".into()))),
     )));
 
     let result = to_query_string(&expr).expect("valid filter");
@@ -57,24 +57,24 @@ fn complex_and_or_grouping() {
     let expr = Expr::Or(
         Box::new(Expr::And(
             Box::new(Expr::Compare(
-                Box::new(Expr::Identifier("name".to_owned())),
+                Box::new(Expr::Identifier("name".into())),
                 CompareOperator::Equal,
-                Box::new(Expr::Value(Value::String("John".to_owned()))),
+                Box::new(Expr::Value(Value::String("John".into()))),
             )),
             Box::new(Expr::Compare(
-                Box::new(Expr::Identifier("isActive".to_owned())),
+                Box::new(Expr::Identifier("isActive".into())),
                 CompareOperator::Equal,
                 Box::new(Expr::Value(Value::Bool(true))),
             )),
         )),
         Box::new(Expr::And(
             Box::new(Expr::Compare(
-                Box::new(Expr::Identifier("age".to_owned())),
+                Box::new(Expr::Identifier("age".into())),
                 CompareOperator::GreaterThan,
                 Box::new(Expr::Value(Value::Number(BigDecimal::from(30)))),
             )),
             Box::new(Expr::Compare(
-                Box::new(Expr::Identifier("age".to_owned())),
+                Box::new(Expr::Identifier("age".into())),
                 CompareOperator::LessThan,
                 Box::new(Expr::Value(Value::Number(BigDecimal::from(50)))),
             )),
@@ -91,7 +91,7 @@ fn complex_and_or_grouping() {
 #[test]
 fn simple_comparison() {
     let expr = Expr::Compare(
-        Box::new(Expr::Identifier("age".to_owned())),
+        Box::new(Expr::Identifier("age".into())),
         CompareOperator::GreaterThan,
         Box::new(Expr::Value(Value::Number(BigDecimal::from(30)))),
     );
@@ -105,20 +105,20 @@ fn nested_grouping() {
     let expr = Expr::And(
         Box::new(Expr::Or(
             Box::new(Expr::Function(
-                "startswith".to_owned(),
+                "startswith".into(),
                 vec![
-                    Expr::Identifier("name".to_owned()),
-                    Expr::Value(Value::String("J".to_owned())),
+                    Expr::Identifier("name".into()),
+                    Expr::Value(Value::String("J".into())),
                 ],
             )),
             Box::new(Expr::Compare(
-                Box::new(Expr::Identifier("age".to_owned())),
+                Box::new(Expr::Identifier("age".into())),
                 CompareOperator::LessThan,
                 Box::new(Expr::Value(Value::Number(BigDecimal::from(25)))),
             )),
         )),
         Box::new(Expr::Compare(
-            Box::new(Expr::Identifier("isActive".to_owned())),
+            Box::new(Expr::Identifier("isActive".into())),
             CompareOperator::Equal,
             Box::new(Expr::Value(Value::Bool(true))),
         )),
@@ -134,10 +134,10 @@ fn nested_grouping() {
 #[test]
 fn function_call_startswith() {
     let expr = Expr::Function(
-        "startswith".to_owned(),
+        "startswith".into(),
         vec![
-            Expr::Identifier("name".to_owned()),
-            Expr::Value(Value::String("J".to_owned())),
+            Expr::Identifier("name".into()),
+            Expr::Value(Value::String("J".into())),
         ],
     );
 
@@ -149,20 +149,20 @@ fn function_call_startswith() {
 fn multiple_functions() {
     let expr = Expr::Compare(
         Box::new(Expr::Function(
-            "concat".to_owned(),
+            "concat".into(),
             vec![
                 Expr::Function(
-                    "concat".to_owned(),
+                    "concat".into(),
                     vec![
-                        Expr::Identifier("City".to_owned()),
-                        Expr::Value(Value::String(", ".to_owned())),
+                        Expr::Identifier("City".into()),
+                        Expr::Value(Value::String(", ".into())),
                     ],
                 ),
-                Expr::Identifier("Country".to_owned()),
+                Expr::Identifier("Country".into()),
             ],
         )),
         CompareOperator::Equal,
-        Box::new(Expr::Value(Value::String("Berlin, Germany".to_owned()))),
+        Box::new(Expr::Value(Value::String("Berlin, Germany".into()))),
     );
 
     let result = to_query_string(&expr).expect("valid filter");
@@ -176,20 +176,20 @@ fn multiple_functions() {
 fn function_with_and_or() {
     let expr = Expr::And(
         Box::new(Expr::Function(
-            "startswith".to_owned(),
+            "startswith".into(),
             vec![
-                Expr::Identifier("name".to_owned()),
-                Expr::Value(Value::String("J".to_owned())),
+                Expr::Identifier("name".into()),
+                Expr::Value(Value::String("J".into())),
             ],
         )),
         Box::new(Expr::Or(
             Box::new(Expr::Compare(
-                Box::new(Expr::Identifier("age".to_owned())),
+                Box::new(Expr::Identifier("age".into())),
                 CompareOperator::LessThan,
                 Box::new(Expr::Value(Value::Number(BigDecimal::from(25)))),
             )),
             Box::new(Expr::Compare(
-                Box::new(Expr::Identifier("isActive".to_owned())),
+                Box::new(Expr::Identifier("isActive".into())),
                 CompareOperator::Equal,
                 Box::new(Expr::Value(Value::Bool(true))),
             )),
@@ -206,10 +206,10 @@ fn function_with_and_or() {
 #[test]
 fn in_operator() {
     let expr = Expr::In(
-        Box::new(Expr::Identifier("name".to_owned())),
+        Box::new(Expr::Identifier("name".into())),
         vec![
-            Expr::Value(Value::String("Milk".to_owned())),
-            Expr::Value(Value::String("Cheese".to_owned())),
+            Expr::Value(Value::String("Milk".into())),
+            Expr::Value(Value::String("Cheese".into())),
         ],
     );
 
@@ -220,7 +220,7 @@ fn in_operator() {
 #[test]
 fn boolean() {
     let expr = Expr::Compare(
-        Box::new(Expr::Identifier("isValid".to_owned())),
+        Box::new(Expr::Identifier("isValid".into())),
         CompareOperator::Equal,
         Box::new(Expr::Value(Value::Bool(true))),
     );
@@ -232,7 +232,7 @@ fn boolean() {
 #[test]
 fn number() {
     let expr = Expr::Compare(
-        Box::new(Expr::Identifier("age".to_owned())),
+        Box::new(Expr::Identifier("age".into())),
         CompareOperator::NotEqual,
         Box::new(Expr::Value(Value::Number(BigDecimal::from(42)))),
     );
@@ -244,7 +244,7 @@ fn number() {
 #[test]
 fn nested_not() {
     let expr = Expr::Not(Box::new(Expr::Not(Box::new(Expr::Compare(
-        Box::new(Expr::Identifier("isActive".to_owned())),
+        Box::new(Expr::Identifier("isActive".into())),
         CompareOperator::Equal,
         Box::new(Expr::Value(Value::Bool(true))),
     )))));
@@ -257,7 +257,7 @@ fn nested_not() {
 fn datetime() {
     let datetime = Utc.with_ymd_and_hms(2023, 6, 25, 13, 0, 0).unwrap();
     let expr = Expr::Compare(
-        Box::new(Expr::Identifier("created".to_owned())),
+        Box::new(Expr::Identifier("created".into())),
         CompareOperator::Equal,
         Box::new(Expr::Value(Value::DateTime(datetime))),
     );
@@ -270,7 +270,7 @@ fn datetime() {
 fn date() {
     let date = NaiveDate::from_ymd_opt(2023, 6, 25).expect("valid date");
     let expr = Expr::Compare(
-        Box::new(Expr::Identifier("birthdate".to_owned())),
+        Box::new(Expr::Identifier("birthdate".into())),
         CompareOperator::Equal,
         Box::new(Expr::Value(Value::Date(date))),
     );
@@ -283,7 +283,7 @@ fn date() {
 fn time() {
     let time = NaiveTime::from_hms_opt(13, 0, 0).expect("valid time");
     let expr = Expr::Compare(
-        Box::new(Expr::Identifier("startTime".to_owned())),
+        Box::new(Expr::Identifier("startTime".into())),
         CompareOperator::Equal,
         Box::new(Expr::Value(Value::Time(time))),
     );
@@ -295,7 +295,7 @@ fn time() {
 #[test]
 fn null_value() {
     let expr = Expr::Compare(
-        Box::new(Expr::Identifier("description".to_owned())),
+        Box::new(Expr::Identifier("description".into())),
         CompareOperator::Equal,
         Box::new(Expr::Value(Value::Null)),
     );

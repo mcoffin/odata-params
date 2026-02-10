@@ -11,7 +11,7 @@ use std::fmt::{self, Write};
 /// use odata_params::filters::{to_query_string, CompareOperator, Expr, Value};
 ///
 /// let expr = Expr::Compare(
-///     Box::new(Expr::Identifier("age".to_owned())),
+///     Box::new(Expr::Identifier("age".into())),
 ///     CompareOperator::GreaterThan,
 ///     Box::new(Expr::Value(Value::Number(BigDecimal::from(30)))),
 /// );
@@ -20,7 +20,7 @@ use std::fmt::{self, Write};
 ///
 /// assert_eq!(query_string, "age gt 30");
 /// ```
-pub fn to_query_string(expr: &Expr) -> Result<String, fmt::Error> {
+pub fn to_query_string(expr: &Expr<'_>) -> Result<String, fmt::Error> {
     let mut output = String::new();
     write_query_string(&mut output, expr)?;
     Ok(output)
@@ -29,11 +29,11 @@ pub fn to_query_string(expr: &Expr) -> Result<String, fmt::Error> {
 /// Writes an `Expr` AST to a writer as its corresponding OData `$filter` string representation.
 ///
 /// A `fmt::Result` indicating the success or failure of the write operation.
-pub fn write_query_string<W: Write>(writer: &mut W, expr: &Expr) -> fmt::Result {
+pub fn write_query_string<W: Write>(writer: &mut W, expr: &Expr<'_>) -> fmt::Result {
     write_string(writer, expr, false)
 }
 
-fn write_string<W: Write>(writer: &mut W, expr: &Expr, recursive_call: bool) -> fmt::Result {
+fn write_string<W: Write>(writer: &mut W, expr: &Expr<'_>, recursive_call: bool) -> fmt::Result {
     match expr {
         // Handle logical OR expressions.
         Expr::Or(lhs, rhs) => {
@@ -128,7 +128,7 @@ fn write_string<W: Write>(writer: &mut W, expr: &Expr, recursive_call: bool) -> 
 /// Writes a `Value` to a writer.
 ///
 /// A `fmt::Result` indicating the success or failure of the write operation.
-fn write_value<W: Write>(writer: &mut W, value: &Value) -> fmt::Result {
+fn write_value<W: Write>(writer: &mut W, value: &Value<'_>) -> fmt::Result {
     match value {
         // Handle null values.
         Value::Null => write!(writer, "null"),

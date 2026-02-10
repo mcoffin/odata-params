@@ -1,6 +1,7 @@
-use super::{CompareOperator, Expr, ParseError, Value};
+use super::{CompareOperator, Expr, OwnedExpr, ParseError, Value};
 use bigdecimal::BigDecimal;
 use chrono::{DateTime, FixedOffset, NaiveDate, NaiveTime, Utc};
+use std::borrow::Cow;
 use std::str::FromStr;
 use uuid::Uuid;
 
@@ -14,23 +15,27 @@ use uuid::Uuid;
 /// let filter = "name eq 'John' and isActive eq true";
 /// let result = parse_str(filter).expect("valid filter tree");
 /// ```
-pub fn parse_str(query: impl AsRef<str>) -> Result<Expr, ParseError> {
+pub fn parse_str(query: impl AsRef<str>) -> Result<OwnedExpr, ParseError> {
     match odata_filter::parse_str(query.as_ref().trim()) {
         Ok(expr) => expr,
         Err(_error) => Err(ParseError::Parsing),
     }
 }
 
+type StaticExpr = Expr<'static>;
+type StaticValue = Value<'static>;
+type StaticCowStr = Cow<'static, str>;
+
 enum AfterValueExpr {
-    Compare(CompareOperator, Box<Expr>),
-    In(Vec<Expr>),
+    Compare(CompareOperator, Box<StaticExpr>),
+    In(Vec<StaticExpr>),
     End,
 }
 
 peg::parser! {
     /// Parses OData v4 `$filter` expressions.
     grammar odata_filter() for str {
-        use super::{Expr, CompareOperator, Value, ParseError};
+        use super::{StaticExpr as Expr, CompareOperator, StaticValue as Value, ParseError, AfterValueExpr, StaticCowStr as CowStr};
 
         /// Entry point for parsing a filter expression string.
         pub(super) rule parse_str() -> Result<Expr, ParseError>
@@ -78,8 +83,8 @@ peg::parser! {
             = f:identifier() _ "(" _ l:filter_list() _ ")" { Ok(Expr::Function(f, l?)) }
 
         /// Parses an identifier.
-        rule identifier() -> String
-            = s:$(['a'..='z'|'A'..='Z'|'_']['a'..='z'|'A'..='Z'|'_'|'0'..='9']+) { s.to_string() }
+        rule identifier() -> CowStr
+            = s:$(['a'..='z'|'A'..='Z'|'_']['a'..='z'|'A'..='Z'|'_'|'0'..='9']+) { CowStr::Owned(s.to_string()) }
 
         /// Parses a value, which can be a string, datetime, date, time, number, boolean, or null.
         rule value() -> Result<Value, ParseError>
@@ -152,7 +157,7 @@ peg::parser! {
 
         /// Parses a string value enclosed in single quotes.
         rule string_value() -> Result<Value, ParseError>
-            = "'" s:quote_escaped_string_content()* "'" { Ok(Value::String(s.into_iter().collect::<Result<Vec<_>, _>>()?.into_iter().collect())) }
+            = "'" s:quote_escaped_string_content()* "'" { Ok(Value::String(CowStr::Owned(s.into_iter().collect::<Result<Vec<_>, _>>()?.into_iter().collect()))) }
 
         rule quote_escaped_string_content() -> Result<char, ParseError>
             = r"\" e:escape_character() { e }
